@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Bus CV V3.0.0</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+        .font-bebas {
+            font-family: 'Bebas Neue', cursive;
+        }
+
+        .font-inter {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-prompt {
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .font-manrope {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Bebas Neue', cursive;
+            background-color: #000C58;
+            width: 100%;
+        }
+
+        .topbar {
+            height: 50px;
+            background-color: #060135;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem 2rem;
+        }
+
+        .name {
+            color: white;
+        }
+
+        .topbar .nav {
+            display: flex;
+            gap: 20px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .topbar .nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .section-title {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .title-logo img {
+            width: 400px;
+            height: auto;
+            margin-left: auto;
+            margin-right: 50px;
+            border-radius: 30px;
+        }
+
+        .title-container .title1 h1 {
+            font-size: 5rem;
+            margin: 0;
+            line-height: 1;
+        }
+
+        .title-container .title2 {
+            max-width: 80%;
+        }
+
+        .title-container .title2 p {
+            font-family: 'Prompt', sans-serif;
+            font-size: 1.2rem;
+            max-width: 600px;
+            text-wrap: pretty;
+            color: #C7C7C7;
+        }
+
+        .title-contact {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .title-contact-me {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #0A0A0A;
+            background-color: #7A99E9;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 700;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .title-contact1 {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #7A99E9;
+        }
+
+        .title-contact1 .btn-circle {
+            width: 40px;
+            height: 40px;
+            background-color: #0A0A0A;
+            border-radius: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        hr {
+            color: #484848;
+            width: 95%;
+            margin: 2rem auto;
+        }
+
+        .about-me {
+            display: flex;
+        }
+
+        .section-about {
+            /* min-height: 100vh; */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            gap: 1.5rem;
+        }
+
+        .about-content {
+            font-family: 'Prompt', sans-serif;
+            font-size: 1rem;
+        }
+
+        .about-content .about1 h2 {
+            font-size: 1.5rem;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .about-content .about2 {
+            max-width: 80%;
+        }
+
+        .about-content .about2 p {
+            /* max-width: 600px; */
+            text-wrap: pretty;
+            color: #C7C7C7;
+        }
+
+        .about-download {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .about-download-resume {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #0A0A0A;
+            background-color: #7A99E9;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 700;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .about-container {
+            display: flex;
+            justify-content: space-between;
+            width: 80%;
+        }
+
+        .about-container div {
+            flex: 1;
+        }
+
+        .about-me span {
+            font-size: 5rem;
+        }
+
+        .about-logo {
+            text-align: center;
+        }
+
+        .about-logo img {
+            width: 90%;
+            border-radius: 15px;
+        }
+
+        .group-skill {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-circle {
+            height: 20px;
+            border: 1px solid #484848;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.3s;
+            color: #fafafa;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .exp-content {
+            font-family: 'Prompt', sans-serif;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .exp-title {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.25rem;
+        }
+
+        .exp-desc {
+            margin-top: 0.5rem;
+            color: #C7C7C7;
+        }
+
+        .font-light {
+            font-weight: 300;
+        }
+
+        .font-semibold {
+            font-weight: 600;
+        }
+
+        .font-bold {
+            font-weight: 700;
+        }
+
+        .section-connect {
+            min-height: 50vh;
+            display: flex;
+            justify-content: center;
+            color: white;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .connect-container {
+            display: flex;
+            justify-content: space-between;
+            width: 80%;
+            gap: 2rem;
+        }
+
+        .connect-left {
+            font-size: 3rem;
+            font-family: 'Bebas Neue', cursive;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .connect-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .connect-form .exp-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .connect-form .exp-item label {
+            color: #C7C7C7;
+        }
+
+        .connect-form .exp-item input,
+        .connect-form .exp-item textarea {
+            background-color: #060135;
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 5px;
+            color: white;
+        }
+
+        .connect-form .exp-item textarea {
+            resize: none;
+        }
+
+        .btn-connect-submit {
+            width: 120px;
+            height: 50px;
+            background-color: #7A99E9;
+            color: #0A0A0A;
+            font-weight: 700;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: color 0.3s;
+            margin-top: 1rem;
+        }
+
+        .connect-left .connect-sub {
+            font-size: 1rem;
+            color: #C7C7C7;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        a {
+            color: #C7C7C7;
+            text-decoration: none;
+        }
+
+        .connect-icons {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+            font-size: 1.5rem;
+            color: #7A99E9;
+        }
+
+        .footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .footer span {
+            color: #C7C7C7;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="topbar">
+        <div class="name">
+            <h2>Supanat Chantrapat</h2>
+        </div>
+        <div class="nav">
+            <a href="#">Work</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+    </div>
+    <div class="section-title">
+        <div class="title-container">
+            <div class="title1">
+                <h1>HI, I AM</h1>
+                <h1>Supanat C.</h1>
+            </div>
+            <div class="title2">
+                <p>นักพัฒนาเว็บไซต์ฝั่งฟรอนท์เอนด์จากประเทศไทย ที่มีความหลงใหลในการสร้าง
+                    เว็บไซต์ที่เข้าถึงได้และเป็นมิตรกับผู้ใช้</p>
+            </div>
+            <div class="title-contact">
+                <span class="title-contact-me">
+                    <span>CONTACT ME</span>
+                    <span
+                        style="width: 10px; height: 10px; background-color: #0A0A0A; border-radius: 100%;">&nbsp;</span>
+                </span>
+                <span class="title-contact1">
+                    <span class="btn-circle">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </span>
+                    <span class="btn-circle">
+                        <i class="fa-brands fa-github"></i>
+                    </span>
+                </span>
+            </div>
+        </div>
+        <div class="title-logo">
+            <img src="./images/profile.png" alt="Logo">
+        </div>
+    </div>
+    <hr>
+    <div class="section-about">
+        <div class="about-container">
+            <div class="about-me">
+                <span>ABOUT ME</span>
+            </div>
+            <div class="about-content">
+                <div class="about1">
+                    <h2>ผมเป็นนักพัฒนาเว็บไซต์ฝั่งฟรอนท์เอนด์ที่ทำงานอยู่ในกรุงเทพฯ กำลังมองหาโอกาสที่น่าตื่นเต้น ในการ
+                        ทำงานมีพื้นฐานการศึกษาด้าน วิศวกรรมซอฟต์แวร์</h2>
+                </div>
+                <div class="about2">
+                    <p>ชอบให้ความสำคัญกับการเข้าถึง (accessibility) เมื่อพัฒนาเว็บไซต์ มีความกระตือรือร้นและอยากรู้
+                        อยากเห็นเกี่ยวกับการแก้ปัญหาต่างๆ ปัจจุบันกำลังศึกษาเรียนรู้เกี่ยวกับ React.js และการออกแบบ
+                        เว็บไซต์เล็กน้อยเมื่อไม่ได้เขียนโปรแกรม ดิฉัน/ผมชอบเล่นฟุตบอล ถ่ายภาพ และเล่นเกม FIFA, Diablo
+                        กำลังเรียนรู้เพิ่มเติมเพื่อพัฒนาทักษะอยู่เสมอ</p>
+                </div>
+                <div class="about-download">
+                    <span class="about-download-resume">
+                        <span>DOWNLOAD RESUME</span>
+                        <span
+                            style="width: 10px; height: 10px; background-color: #0A0A0A; border-radius: 100%;">&nbsp;</span>
+                    </span>
+                    <span class="title-contact1">
+                        <span class="btn-circle">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </span>
+                        <span class="btn-circle">
+                            <i class="fa-brands fa-github"></i>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="about-logo">
+            <img src="./images/img1.png" alt="Logo">
+        </div>
+    </div>
+    <hr>
+    <div class="section-about">
+        <div class="about-container">
+            <div class="about-me">
+                <span>My Capabilities</span>
+            </div>
+            <div class="about-content">
+                <div class="about2">
+                    <p>ผมมองหาโอกาสในการเพิ่มทักษะใหม่ๆ อยู่เสมอ ทั้งการพัฒนาฟรอนท์เอนด์ แบล็กเอนต์ การ ออกแบบ UX/UI
+                        ฐานข้อมูล </p>
+                </div>
+                <div class="group-skill">
+                    <span class="skill-circle">
+                        HTML
+                    </span>
+                    <span class="skill-circle">
+                        CSS
+                    </span>
+                    <span class="skill-circle">
+                        JAVASCRIPT
+                    </span>
+                    <span class="skill-circle">
+                        FLUTTER
+                    </span>
+                    <span class="skill-circle">
+                        DART
+                    </span>
+                    <span class="skill-circle">
+                        IoT
+                    </span>
+                    <span class="skill-circle">
+                        REACT
+                    </span>
+                    <span class="skill-circle">
+                        DATABASE
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <div class="section-about">
+        <div class="about-container">
+            <div class="about-me">
+                <span>My Experience</span>
+            </div>
+            <div class="exp-content">
+                <div class="exp-item">
+                    <div class="exp-title">
+                        <span class="font-semibold">Freelance Developer</span>
+                        <span class="font-light">Nov 2023 — Present</span>
+                    </div>
+                    <div class="exp-desc">
+                        <span>พัฒนาและปรับปรุงส่วนติดต่อผู้ใช้สำหรับเว็บแอปพลิเคชันโดยใช้ React.js ทำงานร่วมกับทีม
+                            ออกแบบ UX/UI เพื่อสร้างประสบการณ์ผู้ใช้ที่น่าประทับใจปรับปรุงความเร็วในการโหลด
+                            เว็บไซต์ด้วยเทคนิคการเพิ่มประสิทธิภาพต่างๆร่วมพัฒนาและดูแลไลบรารีคอมโพเนนต์ภายใน
+                            องค์กร</span>
+                    </div>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-title">
+                        <span class="font-semibold">Front-End Intern</span>
+                        <span class="font-light">Sep 2023 — Nov 2023 </span>
+                    </div>
+                    <div class="exp-desc">
+                        <span>พัฒนาเว็บไซต์ลูกค้าโดยใช้ HTML, CSS และ JavaScript
+                            ช่วยปรับปรุงการเข้าถึง (Accessibility) ของเว็บไซต์ให้สอดคล้องกับมาตรฐาน WCAG
+                            ทำงานร่วมกับทีมแบ็คเอนด์เพื่อเชื่อมต่อ API</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <div class="section-connect">
+        <div class="about-container">
+            <div class="connect-left">
+                <span>Let’s connect</span>
+                <span class="connect-sub">
+                    Say hello at <a href="mailto:supanatc@sau.ac.th" class="font-semibold">supanat.c@sau.ac.th</a>
+                    <br>
+                    For more info, here’s my <a href="#" class="font-semibold">resume</a>
+                </span>
+                <span class="connect-icons">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                    <i class="fa-brands fa-github"></i>
+                    <i class="fa-brands fa-x-twitter"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                </span>
+            </div>
+            <div class="connect-form">
+                <div class="exp-item">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name">
+                </div>
+                <div class="exp-item">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                <div class="exp-item">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject">
+                </div>
+                <div class="exp-item">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="4"></textarea>
+                </div>
+                <button class="btn-connect-submit font-manrope">
+                    SUBMIT
+                </button>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <div class="footer">
+        <span class="font-manrope">&copy; 2025 Created by SAU-Dev-Team</span>
+    </div>
+</body>
+
+</html>
